@@ -1,0 +1,64 @@
+// The row is only as tall as the label's line: the control is centered on the label's first line
+// and its state layer (the ripple round the box) overflows it, taking no height. A hint under the
+// label then reads as its subtitle, not as the next thing down.
+:host {
+  // Material's own gap: the box's ripple padding, which stays to its right, plus its label's 4px
+  --fs-checkbox-label-gap: 4px;
+
+  display: flex;
+  align-items: flex-start;
+  column-gap: var(--fs-checkbox-label-gap);
+}
+
+:host(.fs-checkbox-toggle) {
+  --fs-checkbox-label-gap: 10px;
+}
+
+.fs-checkbox-control {
+  display: flex;
+  flex: none;
+  align-items: center;
+  // One line of the label (lh), so the control centers on that line
+  height: 1lh;
+
+  > mat-checkbox,
+  > mat-slide-toggle {
+    display: flex;
+  }
+
+  // Material pads the box by its ripple, (state layer - 18px) / 2 on each side. Pulled back by
+  // that padding above, below and on the left, the box takes 18px of height and starts on the
+  // edge the fields above and below it start on. Material 19+ names the token --mat-*,
+  // Material 18 --mdc-*.
+  > mat-checkbox {
+    --fs-checkbox-ripple-padding: calc((18px - var(--mat-checkbox-state-layer-size, var(--mdc-checkbox-state-layer-size, 40px))) / 2);
+
+    margin: var(--fs-checkbox-ripple-padding) 0 var(--fs-checkbox-ripple-padding) var(--fs-checkbox-ripple-padding);
+  }
+
+  // The control's own label stays empty: the label is the column beside it
+  ::ng-deep .mdc-label {
+    display: none;
+  }
+}
+
+.fs-checkbox-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fs-checkbox-label {
+  display: block;
+  cursor: pointer;
+}
+
+:host(.fs-checkbox-disabled) {
+  > .fs-checkbox-body > .fs-checkbox-label,
+  > .fs-checkbox-body > ::ng-deep fs-checkbox-hint {
+    opacity: var(--fs-checkbox-disabled-opacity, 0.38);
+  }
+
+  > .fs-checkbox-body > .fs-checkbox-label {
+    cursor: default;
+  }
+}

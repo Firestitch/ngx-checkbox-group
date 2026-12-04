@@ -1,0 +1,92 @@
+<form>
+  <fs-label-field>
+    <fs-label>
+      Options
+    </fs-label>
+    <fs-checkboxes>
+      <fs-checkbox
+          [(ngModel)]="preflight"
+          name="preflight">
+        Preflight this build first
+        <fs-checkbox-hint>
+          Runs its upgrades on a clone of the database, then deletes the clone. What is checked below goes on only if they pass. Cloning takes about 8 minutes.
+        </fs-checkbox-hint>
+      </fs-checkbox>
+      <fs-checkbox
+          [(ngModel)]="upgrade"
+          name="upgrade">
+        Run upgrades from this build
+        <fs-checkbox-hint>
+          Runs them before the deploy. If they fail part way, the build still deploys, with the crons left paused.
+        </fs-checkbox-hint>
+        @if (upgrade()) {
+          <fs-checkbox-content>
+            <fs-checkbox
+                [(ngModel)]="skipCronWait"
+                name="skipCronWait">
+              Don't wait for crons
+              <fs-checkbox-hint>
+                Crons still running go on running while the upgrades run.
+              </fs-checkbox-hint>
+            </fs-checkbox>
+          </fs-checkbox-content>
+        }
+      </fs-checkbox>
+      <fs-checkbox
+          [(ngModel)]="deploy"
+          name="deploy">
+        Deploy immediately after successfully building
+        @if (deploy()) {
+          <fs-checkbox-content>
+            <fs-checkboxes>
+              <fs-checkbox
+                  [(ngModel)]="notify"
+                  name="notify">
+                Notify when deployment has completed
+                @if (notify()) {
+                  <fs-checkbox-content>
+                    <mat-form-field>
+                      <mat-label>
+                        Recipients
+                      </mat-label>
+                      <input
+                          matInput
+                          [(ngModel)]="recipients"
+                          name="recipients">
+                    </mat-form-field>
+                  </fs-checkbox-content>
+                }
+              </fs-checkbox>
+              <fs-checkbox
+                  [(ngModel)]="restartWorkers"
+                  name="restartWorkers">
+                Restart the workers
+                <fs-checkbox-hint>
+                  Each worker finishes the job it is on, then restarts on the new build.
+                </fs-checkbox-hint>
+                @if (restartWorkers()) {
+                  <fs-checkbox-content>
+                    <fs-checkbox
+                        [(ngModel)]="drainQueues"
+                        name="drainQueues">
+                      Drain the queues first
+                      <fs-checkbox-hint>
+                        No new jobs start until every queue is empty.
+                      </fs-checkbox-hint>
+                    </fs-checkbox>
+                  </fs-checkbox-content>
+                }
+              </fs-checkbox>
+            </fs-checkboxes>
+          </fs-checkbox-content>
+        }
+      </fs-checkbox>
+    </fs-checkboxes>
+  </fs-label-field>
+</form>
+<fieldset>
+  <legend>
+    Value
+  </legend>
+  {{ state() | json }}
+</fieldset>

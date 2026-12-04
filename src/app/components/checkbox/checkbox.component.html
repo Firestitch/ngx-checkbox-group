@@ -1,0 +1,33 @@
+<div
+    class="fs-checkbox-control"
+    (focusout)="markTouched()">
+  @if (isToggle()) {
+    <mat-slide-toggle
+        [id]="id"
+        [checked]="checked()"
+        [disabled]="isDisabled()"
+        [aria-labelledby]="labelId"
+        [aria-describedby]="hintId()"
+        (change)="changeChecked($event)">
+    </mat-slide-toggle>
+  } @else {
+    <mat-checkbox
+        [id]="id"
+        [checked]="checked()"
+        [disabled]="isDisabled()"
+        [aria-labelledby]="labelId"
+        [aria-describedby]="hintId()"
+        (change)="changeChecked($event)">
+    </mat-checkbox>
+  }
+</div>
+<div class="fs-checkbox-body">
+  <label
+      class="fs-checkbox-label"
+      [id]="labelId"
+      [for]="controlId()">
+    <ng-content></ng-content>
+  </label>
+  <ng-content select="fs-checkbox-hint"></ng-content>
+  <ng-content select="fs-checkbox-content"></ng-content>
+</div>

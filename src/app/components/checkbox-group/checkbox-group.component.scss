@@ -8,8 +8,10 @@
       width: 100%;
     }
 
+    // mat-checkbox options. Every rule stops at the group's own mat-checkbox children, so none
+    // reaches the mat-checkbox inside an fs-checkbox option.
     .checkboxes {
-      &:not(.orientation-vertical) mat-checkbox {
+      &:not(.orientation-vertical) > mat-checkbox {
         margin-right: 15px;
 
         &:last-child {
@@ -20,59 +22,34 @@
       &.orientation-vertical {
         display: block;
 
-        mat-checkbox {
+        > mat-checkbox {
           display: block;
           margin: 0;
 
-          &:first-child {
-            margin-top: 0;
-          }
-
-          &:last-child {
-            margin-bottom: 0;
-          }
-        }
-
-        .mdc-form-field {
-          width: 100%;  
-        }
-
-        &.position-center {
-          mat-checkbox-layout {
-            align-items: center;
-
-            mat-checkbox-inner-container {
-              margin-top: initial;
-              margin-bottom: initial;
-            }
-          }
-        }
-
-        &.position-top {
-          mat-checkbox-layout {
-            white-space: normal;
-            align-items: flex-start;
-
-            mat-checkbox-inner-container {
-              margin-top: unset;
-            }
+          .mdc-form-field {
+            width: 100%;
           }
         }
       }
-    }
 
-    mat-checkbox-layout {
-      mat-checkbox-label {
-        line-height: normal;
+      > mat-checkbox {
+        .mat-internal-form-field {
+          align-items: flex-start;
+        }
+
+        .mdc-label {
+          padding-top: calc((var(--mdc-checkbox-state-layer-size, 40px) - 18px) / 2);
+        }
       }
     }
+  }
 
-    .mat-internal-form-field {
-      align-items: flex-start;
-    }
-
-    .mdc-label {
-      padding-top: calc((var(--mdc-checkbox-state-layer-size, 40px) - 18px) / 2);
-    }
+  // fs-checkbox options stack in an fs-checkboxes, with its spacing. Side by side, each box sits
+  // as far from the label before it as in a horizontal group of mat-checkboxes: their 15px margin
+  // plus the ripple padding a mat-checkbox keeps on its left.
+  fs-checkboxes.orientation-horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: calc(15px + (var(--mat-checkbox-state-layer-size, var(--mdc-checkbox-state-layer-size, 40px)) - 18px) / 2);
   }
 }

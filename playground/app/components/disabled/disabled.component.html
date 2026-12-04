@@ -1,0 +1,44 @@
+<fs-checkboxes>
+  <fs-checkbox
+      [(ngModel)]="unchecked"
+      [disabled]="true">
+    Disabled, unchecked
+  </fs-checkbox>
+  <fs-checkbox
+      [(ngModel)]="checked"
+      [disabled]="true">
+    Disabled, checked
+    <fs-checkbox-hint>
+      The hint dims with the label.
+    </fs-checkbox-hint>
+  </fs-checkbox>
+  <fs-checkbox
+      [(ngModel)]="toggled"
+      [disabled]="true"
+      [toggle]="true">
+    Disabled slide toggle
+    <fs-checkbox-hint>
+      Same component, same layout.
+    </fs-checkbox-hint>
+  </fs-checkbox>
+  <fs-checkbox [formControl]="archived">
+    Archived
+    <fs-checkbox-hint>
+      A reactive form control, disabled and enabled through the control: setDisabledState.
+    </fs-checkbox-hint>
+  </fs-checkbox>
+</fs-checkboxes>
+<p>
+  <button
+      mat-stroked-button
+      type="button"
+      (click)="toggleArchivedDisabled()">
+    {{ archivedDisabled() ? 'Enable' : 'Disable' }} the Archived control
+  </button>
+</p>
+<fieldset>
+  <legend>
+    Archived control
+  </legend>
+  {{ { value: archived.value, disabled: archivedDisabled() } | json }}
+</fieldset>

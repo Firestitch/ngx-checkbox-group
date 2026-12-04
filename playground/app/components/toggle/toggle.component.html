@@ -1,0 +1,93 @@
+<form>
+  <fs-label-field>
+    <fs-label>
+      Settings
+    </fs-label>
+    <fs-checkboxes>
+      <fs-checkbox
+          [(ngModel)]="active"
+          name="active"
+          [toggle]="true">
+        Active
+      </fs-checkbox>
+      <fs-checkbox
+          [(ngModel)]="shared"
+          name="shared"
+          [toggle]="true">
+        Public
+        <fs-checkbox-hint>
+          Anyone with the link can open it, without signing in.
+        </fs-checkbox-hint>
+      </fs-checkbox>
+      <fs-checkbox
+          [(ngModel)]="notify"
+          name="notify"
+          [toggle]="true">
+        Send notifications
+        <fs-checkbox-hint>
+          When a release finishes, fails or is stopped.
+        </fs-checkbox-hint>
+        @if (notify()) {
+          <fs-checkbox-content>
+            <fs-checkboxes>
+              <fs-checkbox
+                  [(ngModel)]="email"
+                  name="email"
+                  [toggle]="true">
+                By email
+                @if (email()) {
+                  <fs-checkbox-content>
+                    <fs-checkbox
+                        [(ngModel)]="digest"
+                        name="digest"
+                        [toggle]="true">
+                      One digest a day
+                      <fs-checkbox-hint>
+                        Instead of one email per release.
+                      </fs-checkbox-hint>
+                    </fs-checkbox>
+                  </fs-checkbox-content>
+                }
+              </fs-checkbox>
+              <fs-checkbox
+                  [(ngModel)]="sms"
+                  name="sms"
+                  [toggle]="true">
+                By text message
+                <fs-checkbox-hint>
+                  Standard rates apply.
+                </fs-checkbox-hint>
+                @if (sms()) {
+                  <fs-checkbox-content>
+                    <mat-form-field>
+                      <mat-label>
+                        Phone
+                      </mat-label>
+                      <input
+                          matInput
+                          [(ngModel)]="phone"
+                          name="phone"
+                          required>
+                      <mat-hint>
+                        With the area code
+                      </mat-hint>
+                      <mat-error>
+                        Enter a phone number
+                      </mat-error>
+                    </mat-form-field>
+                  </fs-checkbox-content>
+                }
+              </fs-checkbox>
+            </fs-checkboxes>
+          </fs-checkbox-content>
+        }
+      </fs-checkbox>
+    </fs-checkboxes>
+  </fs-label-field>
+</form>
+<fieldset>
+  <legend>
+    Value
+  </legend>
+  {{ state() | json }}
+</fieldset>

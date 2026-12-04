@@ -1,0 +1,54 @@
+<form>
+  <mat-form-field>
+    <mat-label>
+      Name
+    </mat-label>
+    <input
+        matInput
+        [(ngModel)]="name"
+        name="name">
+  </mat-form-field>
+  <fs-label-field>
+    <fs-label>
+      Options
+    </fs-label>
+    <fs-checkboxes>
+      <fs-checkbox
+          [(ngModel)]="active"
+          name="active">
+        Active
+      </fs-checkbox>
+      <fs-checkbox
+          [(ngModel)]="preflight"
+          name="preflight">
+        Preflight this build first
+        <fs-checkbox-hint>
+          Runs its upgrades on a clone of the database, then deletes the clone.
+        </fs-checkbox-hint>
+      </fs-checkbox>
+      <fs-checkbox
+          [(ngModel)]="locked"
+          name="locked">
+        Lock this environment while a release is running, so that nobody can queue another build, change its settings or start a second deploy until the release has finished or been stopped
+        <fs-checkbox-hint>
+          A long label wraps inside its own column and the box stays centered on its first line. The hint wraps the same way, under the label and never under the box, however narrow the page gets.
+        </fs-checkbox-hint>
+      </fs-checkbox>
+    </fs-checkboxes>
+  </fs-label-field>
+  <mat-form-field>
+    <mat-label>
+      Note
+    </mat-label>
+    <input
+        matInput
+        [(ngModel)]="note"
+        name="note">
+  </mat-form-field>
+</form>
+<fieldset>
+  <legend>
+    Value
+  </legend>
+  {{ state() | json }}
+</fieldset>

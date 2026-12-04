@@ -1,0 +1,18 @@
+// Under the hint, or under the label when there is none: far enough that a field here reads as
+// the option's own, and that a nested fs-checkbox reads as a level down
+:host {
+  display: block;
+  margin-top: var(--fs-checkbox-content-spacing, 8px);
+}
+
+// A form field here keeps no empty room under it for a hint or error it does not have, so the
+// next option sits at the usual gap below it. A hint or error it does have still shows, and pushes
+// what follows down while it does: Material's subscriptSizing="dynamic", applied to every field here.
+:host ::ng-deep .mat-mdc-form-field-bottom-align::before {
+  content: unset;
+}
+
+:host ::ng-deep .mat-mdc-form-field-hint-wrapper,
+:host ::ng-deep .mat-mdc-form-field-error-wrapper {
+  position: static;
+}

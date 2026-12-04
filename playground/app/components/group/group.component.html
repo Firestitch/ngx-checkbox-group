@@ -1,0 +1,105 @@
+<form>
+  <div class="groups">
+    <div>
+      <fs-checkbox-group
+          [(ngModel)]="services"
+          name="services"
+          [label]="'Services (fs-checkbox)'"
+          [disabled]="disableGroups()">
+        @for (serviceType of serviceTypes; track serviceType.value) {
+          <fs-checkbox [value]="serviceType.value">
+            {{ serviceType.name }}
+            @if (serviceType.hint) {
+              <fs-checkbox-hint>
+                {{ serviceType.hint }}
+              </fs-checkbox-hint>
+            }
+          </fs-checkbox>
+        }
+      </fs-checkbox-group>
+      <fieldset>
+        <legend>
+          Value
+        </legend>
+        {{ services() | json }}
+      </fieldset>
+    </div>
+    <div>
+      <fs-checkbox-group
+          [(ngModel)]="toggledServices"
+          name="toggledServices"
+          [label]="'Services (fs-checkbox, [toggle]=true)'"
+          [toggle]="true"
+          [disabled]="disableGroups()">
+        @for (serviceType of serviceTypes; track serviceType.value) {
+          <fs-checkbox [value]="serviceType.value">
+            {{ serviceType.name }}
+            @if (serviceType.hint) {
+              <fs-checkbox-hint>
+                {{ serviceType.hint }}
+              </fs-checkbox-hint>
+            }
+          </fs-checkbox>
+        }
+        <fs-checkbox
+            [value]="'queue'"
+            [toggle]="false">
+          Queue
+          <fs-checkbox-hint>
+            Sets its own [toggle]="false".
+          </fs-checkbox-hint>
+        </fs-checkbox>
+      </fs-checkbox-group>
+      <fieldset>
+        <legend>
+          Value
+        </legend>
+        {{ toggledServices() | json }}
+      </fieldset>
+    </div>
+    <div>
+      <fs-checkbox-group
+          [(ngModel)]="matServices"
+          name="matServices"
+          [label]="'Services (mat-checkbox)'"
+          [disabled]="disableGroups()">
+        @for (serviceType of serviceTypes; track serviceType.value) {
+          <mat-checkbox [value]="serviceType.value">
+            {{ serviceType.name }}
+          </mat-checkbox>
+        }
+      </fs-checkbox-group>
+      <fieldset>
+        <legend>
+          Value
+        </legend>
+        {{ matServices() | json }}
+      </fieldset>
+    </div>
+  </div>
+  <fs-checkbox-group
+      [(ngModel)]="horizontalServices"
+      name="horizontalServices"
+      [label]="'Services (fs-checkbox, horizontal)'"
+      [orientation]="'horizontal'"
+      [disabled]="disableGroups()">
+    @for (serviceType of serviceTypes; track serviceType.value) {
+      <fs-checkbox [value]="serviceType.value">
+        {{ serviceType.name }}
+      </fs-checkbox>
+    }
+  </fs-checkbox-group>
+  <fieldset>
+    <legend>
+      Value
+    </legend>
+    {{ horizontalServices() | json }}
+  </fieldset>
+  <p>
+    <fs-checkbox
+        [(ngModel)]="disableGroups"
+        name="disableGroups">
+      Disable the groups
+    </fs-checkbox>
+  </p>
+</form>

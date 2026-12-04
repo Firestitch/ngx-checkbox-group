@@ -1,0 +1,9 @@
+// The same small, muted text as FsStyle's .small, which it follows when an app sets
+// --fs-small-color (dark pages do). It sits just under the label, as the label's subtitle.
+:host {
+  display: block;
+  margin-top: var(--fs-checkbox-hint-spacing, 2px);
+  color: var(--fs-checkbox-hint-color, var(--fs-small-color, #757575));
+  font-size: var(--fs-checkbox-hint-font-size, 12px);
+  line-height: var(--fs-checkbox-hint-line-height, 1.4);
+}

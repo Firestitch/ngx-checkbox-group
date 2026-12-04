@@ -1,20 +1,20 @@
 <fs-label-field>
-  @if (label) {
-    <fs-label
-      class="fs-form-label">
-      {{ label }}
+  @if (label()) {
+    <fs-label class="fs-form-label">
+      {{ label() }}
     </fs-label>
   }
   <ng-content></ng-content>
   <span
-    class="checkboxes"
-      [ngClass]="{
-    'orientation-vertical': orientation==='vertical',
-    'position-top': position==='top',
-    'position-center': position==='center'
-  }">
+      class="checkboxes"
+      [class.orientation-vertical]="orientation() === 'vertical'"
+      [class.position-top]="position() === 'top'"
+      [class.position-center]="position() === 'center'">
     <ng-content select="mat-checkbox"></ng-content>
   </span>
+  <fs-checkboxes [class.orientation-horizontal]="orientation() === 'horizontal'">
+    <ng-content select="fs-checkbox"></ng-content>
+  </fs-checkboxes>
   <fs-label-message>
     <div class="fs-form-message">
       <div class="fs-form-hint">

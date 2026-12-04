@@ -1,0 +1,7 @@
+// 16px between options: twice the 8px from a label down to its fs-checkbox-content, so the next
+// option reads as a sibling and a nested one as a level down, with hints or without
+:host {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--fs-checkboxes-gap, 16px);
+}
